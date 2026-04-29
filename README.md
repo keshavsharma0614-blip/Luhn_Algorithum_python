@@ -1,4 +1,4 @@
-# 💳 Credit Card Validator – Luhn Algorithm (Python)
+# 💳 Credit Card Validator – Luhn Algorithm (Python Language)
 
 This project implements the **Luhn Algorithm**, a widely used checksum formula that verifies the validity of credit card numbers.  
 The goal of this project is to understand how real-world validation systems work and practice algorithmic thinking in Python.
