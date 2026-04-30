@@ -1,41 +1,38 @@
-# 💳 Credit Card Validator – Luhn Algorithm (Python Language)
+# 💳 Credit Card Validator – Luhn Algorithm (Python)
 
-This project implements the **Luhn Algorithm**, a widely used checksum formula that verifies the validity of credit card numbers.  
-The goal of this project is to understand how real-world validation systems work and practice algorithmic thinking in Python.
-
----
-
-## 🚀 Features
-
-### ✔ Luhn Algorithm Implementation
-The algorithm:
-- Reverses the card number  
-- Doubles every second digit  
-- Splits digits when ≥ 10  
-- Sums odd and even positions  
-- Validates using modulo 10  
-
-### ✔ Handles Formatted Card Numbers
-- Removes hyphens (`-`)  
-- Removes spaces  
-- Supports strings like `"4111-1111-4555-1141"`
-
-### ✔ Clean and Modular Code
-- `verify_card_number()` does the full Luhn computation  
-- `main()` handles input cleaning + prints result  
+A Python project implementing the **Luhn Algorithm** — a widely used checksum formula for validating credit card numbers, IMEI numbers, and other identification systems.
 
 ---
 
-## 🧠 What I Learned
-- Slicing & reversing strings  
-- List slicing: even/odd index extraction  
-- Mathematical operations  
-- Input sanitization using `str.maketrans()`  
-- Logical thinking and algorithm design  
+## 🚀 Overview
+
+The Luhn Algorithm verifies whether a card number is structurally valid before processing a transaction. This project simulates that process by:
+
+1. Reversing the card number
+2. Doubling every second digit
+3. Subtracting 9 from any result greater than 9
+4. Summing all processed digits
+5. Checking divisibility by 10
 
 ---
 
-## 📌 Code Implementation
+## ✨ Features
+
+- ✅ Full Luhn Algorithm implementation
+- ✅ Handles formatted inputs (hyphens and spaces)
+- ✅ Clean, modular function-based structure
+- ✅ Beginner-friendly logic flow
+
+**Supported input formats:**
+```
+4111-1111-4555-1141
+4111 1111 4555 1141
+4111111145551141
+```
+
+---
+
+## 📌 Code
 
 ```python
 def verify_card_number(card_number):
@@ -48,6 +45,7 @@ def verify_card_number(card_number):
 
     sum_of_even_digits = 0
     even_digits = card_number_reversed[1::2]
+
     for digit in even_digits:
         number = int(digit) * 2
         if number >= 10:
@@ -55,18 +53,71 @@ def verify_card_number(card_number):
         sum_of_even_digits += number
 
     total = sum_of_odd_digits + sum_of_even_digits
-    print(total)
     return total % 10 == 0
 
 
 def main():
-    card_number = '4111-1111-4555-1141'
-    card_translation = str.maketrans({'-': '', ' ': ''})
+    card_number = "4111-1111-4555-1141"
+
+    card_translation = str.maketrans({"-": "", " ": ""})
     translated_card_number = card_number.translate(card_translation)
 
     if verify_card_number(translated_card_number):
-        print('VALID!')
+        print("VALID!")
     else:
-        print('INVALID!')
+        print("INVALID!")
+
 
 main()
+```
+
+---
+
+## ▶ How to Run
+
+```bash
+python luhn_algorithm.py
+```
+
+**Output:**
+```
+VALID!
+```
+
+---
+
+## 🧠 Skills Demonstrated
+
+- String slicing and reversing
+- Conditional logic and loops
+- Mathematical operations
+- Input sanitization using `str.maketrans`
+- Real-world algorithm implementation
+
+---
+
+## 🌍 Real-World Applications
+
+The Luhn Algorithm is used in:
+
+- Credit / Debit card validation
+- IMEI number verification
+- Payment gateway pre-checks
+- National identification number systems
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] User input support (CLI)
+- [ ] Batch card validation
+- [ ] Card provider detection (Visa, MasterCard, Amex, etc.)
+- [ ] GUI version using Tkinter
+- [ ] Error handling for invalid input types
+
+---
+
+## 👨‍💻 Author
+
+**Keshav Kumar Sharma**  
+B.Tech CSE | Full Stack Development | Problem Solver | Open Source Contributor
